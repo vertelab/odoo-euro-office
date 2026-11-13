@@ -1,0 +1,8 @@
+# Odoo Euro-Office (vertelab/odoo-euro-office) — Python-beroenden
+#
+# Installeras av repo_apply tillsammans med alla andra
+# /usr/share/odoo-*/requirements.txt.
+#
+# Inventering 2026-11-13: filen saknades helt. euro_office/utils/jwt_utils.py
+# importerar jwt på modulnivå (DocumentServer-token).
+PyJWT
