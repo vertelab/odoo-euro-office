@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--
+        The Euro-Office form picker in the shared "New document" wizard.
+
+        `dms_excalidraw` owns the wizard view and deliberately has no field for
+        this: naming `euro_office.odoo.templates` there made Odoo swap the
+        comodel for its `_unknown` stub, and the dialog could not be opened at
+        all (wellanderswardrobe-stage, 2026-12-09). The field is added here, in
+        the module that can resolve the model.
+
+        `invisible`/`required` follow `template_source` exactly as the DMS
+        template field does, so the dialog reads the same whichever source is
+        chosen.
+    -->
+    <record id="view_dms_document_wizard_form_euro_office" model="ir.ui.view">
+        <field name="name">dms.document.wizard.form.euro_office</field>
+        <field name="model">dms.document.wizard</field>
+        <field name="inherit_id" ref="dms_excalidraw.view_dms_document_wizard_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='template_id']" position="after">
+                <field
+                    name="office_template_id"
+                    invisible="template_source != 'office_form'"
+                    required="template_source == 'office_form'"
+                    options="{'no_create': True, 'no_open': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
